@@ -1,0 +1,68 @@
+{
+  "id": "vercel-ai-gateway",
+  "name": "Vercel AI Gateway",
+  "version": "1.0.0",
+  "min_runtime_version": "0.33.0",
+  "kind": "ai-assistant",
+  "description": "Vercel AI Gateway assistant: models from many providers with one key.",
+  "ai_assistant": {
+    "api_version": 1,
+    "authentication": "api-key",
+    "api_key_env": "AI_GATEWAY_API_KEY",
+    "default_models": [],
+    "require_explicit_model": true,
+    "generate": {
+      "requests": [
+        {
+          "url": "https://ai-gateway.vercel.sh/v1",
+          "append_path": "/chat/completions",
+          "body": {
+            "model": "{{model}}",
+            "messages": [
+              {
+                "role": "system",
+                "content": "{{system_prompt}}"
+              },
+              {
+                "role": "user",
+                "content": "{{prompt}}"
+              }
+            ]
+          }
+        }
+      ],
+      "response": {
+        "path": "/choices/0/message/content"
+      }
+    },
+    "models": {
+      "sources": [
+        {
+          "request": {
+            "url": "https://ai-gateway.vercel.sh/v1",
+            "append_path": "/models",
+            "authenticated": false
+          },
+          "items_path": "/data",
+          "id_path": "/id",
+          "filters": [
+            {
+              "path": "/type",
+              "equals": "language"
+            },
+            {
+              "path": "/supported_specifications",
+              "contains": "v3",
+              "missing_matches": true
+            }
+          ]
+        }
+      ],
+      "cache_seconds": 86400
+    }
+  },
+  "settings": [],
+  "license": "Apache-2.0",
+  "icon": "https://raw.githubusercontent.com/TabularisDB/tabularis-vercel-ai-gateway-plugin/main/icon.svg",
+  "homepage": "https://github.com/TabularisDB/tabularis-vercel-ai-gateway-plugin"
+}
