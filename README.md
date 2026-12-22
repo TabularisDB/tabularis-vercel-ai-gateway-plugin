@@ -6,6 +6,8 @@ A declarative `ai-assistant` package for [Vercel AI Gateway](https://vercel.com/
 
 Requires **Tabularis 0.33.0 or newer**.
 
+![A generated SQL query and its result in Tabularis](https://raw.githubusercontent.com/TabularisDB/tabularis-vercel-ai-gateway-plugin/main/screenshots/generated-sql.png)
+
 ## Install and configure
 
 1. In Vercel, open **AI Gateway → API Keys** and create a key. The team needs a payment card or paid credit: without one the gateway answers every generation with HTTP 403, including free models.
@@ -39,9 +41,10 @@ API references: [chat completions](https://vercel.com/docs/ai-gateway/sdks-and-a
 ```sh
 python3 build.py --output dist
 python3 -m pip install jsonschema
-python3 -m jsonschema -i .tabularium manifest.schema.json
+unzip -p dist/*.zip .tabularium > packaged.json
+python3 -m jsonschema -i packaged.json manifest.schema.json
 ```
 
-The ZIP root contains `.tabularium`, `icon.svg`, `README.md` and `LICENSE`. Publish the ZIP plus the standalone `.tabularium`; register the ZIP as the `universal` asset in Tabularium. The tag must match the manifest version. Never put API keys in this repository or a package.
+The ZIP root contains `.tabularium`, `icon.svg`, `README.md` and `LICENSE`. `build.py` drops `screenshots` and `tags` from the packaged manifest: they belong to the registry listing, and Tabularis rejects them. Publish the ZIP plus the standalone `.tabularium`; register the ZIP as the `universal` asset in Tabularium. The tag must match the manifest version. Never put API keys in this repository or a package.
 
 Vercel and the Vercel logo are trademarks of Vercel Inc.; this community integration is not endorsed by Vercel.

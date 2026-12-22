@@ -1,7 +1,7 @@
 {
   "id": "vercel-ai-gateway",
   "name": "Vercel AI Gateway",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "min_runtime_version": "0.33.0",
   "kind": "ai-assistant",
   "description": "Vercel AI Gateway assistant: models from many providers with one key.",
@@ -64,5 +64,34 @@
   "settings": [],
   "license": "Apache-2.0",
   "icon": "https://raw.githubusercontent.com/TabularisDB/tabularis-vercel-ai-gateway-plugin/main/icon.svg",
-  "homepage": "https://github.com/TabularisDB/tabularis-vercel-ai-gateway-plugin"
+  "homepage": "https://github.com/TabularisDB/tabularis-vercel-ai-gateway-plugin",
+  "tags": [
+    "ai",
+    "vercel",
+    "ai-gateway",
+    "llm",
+    "text-to-sql"
+  ],
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/TabularisDB/tabularis-vercel-ai-gateway-plugin/main/screenshots/generated-sql.png",
+      "caption": "A query written by a model on Vercel AI Gateway, run against a demo shop database",
+      "alt": "Tabularis editor with a generated SQL query and its ten result rows"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/TabularisDB/tabularis-vercel-ai-gateway-plugin/main/screenshots/prompt.png",
+      "caption": "Describe the query in plain language",
+      "alt": "AI Query Assist dialog asking for the top 10 customers by revenue"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/TabularisDB/tabularis-vercel-ai-gateway-plugin/main/screenshots/settings.png",
+      "caption": "One gateway key and a default model in Settings → AI",
+      "alt": "AI settings with Vercel AI Gateway installed, configured and set to anthropic/claude-haiku-5.5"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/TabularisDB/tabularis-vercel-ai-gateway-plugin/main/screenshots/models.png",
+      "caption": "Search the gateway catalogue and pick a model",
+      "alt": "Default Model menu filtered by the word claude"
+    }
+  ]
 }

@@ -15,8 +15,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: python3 -m pip install jsonschema
-      - run: python3 -m jsonschema -i .tabularium manifest.schema.json
       - run: python3 build.py --output dist
+      - name: Validate the packaged manifest
+        run: |
+          unzip -p dist/*.zip .tabularium > packaged.json
+          python3 -m jsonschema -i packaged.json manifest.schema.json
       - uses: actions/upload-artifact@v7
         with:
           name: vercel-ai-gateway-universal
